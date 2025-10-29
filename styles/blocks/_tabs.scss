@@ -1,0 +1,58 @@
+@use '../helpers' as *;
+
+.tabs {
+    &__header {
+        padding-block: fluid(50, 20);
+        border-block: var(--border);
+
+        @include tablet {
+            overflow-x: scroll;
+        }
+    }
+
+    &__buttons {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        column-gap: rem(20);
+
+        @include laptop {
+            column-gap: rem(14);
+        }
+
+        @include mobile {
+            width: max-content;
+        }
+
+        &--compact {
+            display: inline-flex;
+            column-gap: rem(10);
+            padding: rem(10);
+            background-color: var(--color-dark);
+            border: var(--border);
+            border-radius: rem(10);
+
+            .tabs__button {
+                padding: fluid(18, 14) fluid(38, 13);
+
+                &.is-active {
+                    background-color: var(--color-dark-15);
+                }
+            }
+        }
+    }
+
+    &__button {
+        padding: fluid(30, 18) rem(11);
+        border-radius: rem(8);
+
+        &--small {
+            padding: fluid(18, 14) fluid(38, 13);
+        }
+    }
+
+    &__content {
+        &:not(.is-active) {
+            display: none;
+        }
+    }
+}

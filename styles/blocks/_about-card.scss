@@ -1,0 +1,24 @@
+@use '../helpers' as *;
+
+.about-card {
+    display: grid;
+    row-gap: fluid(20, 10);
+    padding: fluid(40, 24);
+    background-color: var(--color-dark-10);
+    border: var(--border);
+    border-radius: rem(12);
+
+    @include laptop {
+        border-radius: rem(10);
+    }
+
+    &__title {
+        @include fluid-text(22, 16);
+
+        display: flex;
+        align-items: center;
+        font-family: var(--font-famaly-base);
+        font-weight: 600;
+        min-height: var(--circleSize);
+    }
+}

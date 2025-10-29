@@ -1,0 +1,48 @@
+@use '../helpers' as *;
+
+.video-card {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(30);
+    height: 100%;
+
+    @include laptop {
+        row-gap: rem(20);
+    }
+
+    @include mobile-s-above {
+        align-items: start;
+    }
+
+    &__body {
+        display: grid;
+        row-gap: fluid(10, 4);
+        flex-grow: 1;
+    }
+
+    &__title {
+        font-family: var(--font-famaly-base);
+    }
+
+    &__image {
+        width: 100%;
+        height: fluid(290, 223);
+        border-radius: rem(12);
+        object-fit: cover;
+    }
+
+    &__buttons {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        column-gap: rem(20);
+
+        @include laptop {
+            column-gap: rem(20);
+        }
+    }
+
+    &__link {
+        width: 100%;
+    }
+}

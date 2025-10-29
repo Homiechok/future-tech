@@ -1,0 +1,59 @@
+@use '../helpers' as *;
+
+.section {
+    &__header {
+        padding-block: fluid(120, 40);
+        background-color: var(--color-dark-10);
+
+        &-inner:has(.section__actions) {
+            display: grid;
+            align-items: center;
+            column-gap: rem(20);
+
+            @include mobile-above {
+                grid-template-columns: 1fr auto;
+            }
+
+            @include mobile {
+                row-gap: rem(30);
+            }
+        }
+
+        &-info {
+            display: grid;
+            align-items: start;
+            row-gap: rem(16);
+
+            @include laptop {
+                row-gap: rem(10);
+            }
+        }
+
+        &-title {
+            max-width: rem(1111);
+        }
+
+        &-subtitle {
+            justify-self: start;
+        }
+    }
+
+    &__link {
+        @include mobile {
+            max-width: rem(400);
+        }
+
+        @include mobile-s {
+            width: 100%;
+        }
+    }
+
+    &__body {
+        border-block: var(--border);
+    }
+
+    &__actions,
+    &__link {
+        width: 100%;
+    }
+}

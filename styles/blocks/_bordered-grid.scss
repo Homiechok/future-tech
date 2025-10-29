@@ -1,0 +1,185 @@
+@use '../helpers' as *;
+
+.bordered-grid {
+    --columns: 1;
+    --paddingY: #{fluid(80, 40)};
+
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    
+    &--2-cols {
+        --columns: #{2};
+        --paddingX: #{rem(80)};
+        
+        column-gap: calc(var(--paddingX) * 2);
+
+        @include tablet-above {
+            .bordered-grid__item {
+                &:nth-child(odd) {
+                    position: relative;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: calc(100% + var(--paddingX));
+                        width: rem(1);
+                        height: 100%;
+                        background-color: var(--color-dark-15);
+                    }
+                }
+    
+                &:nth-child(even) {
+                    @include full-vw-centered-line(bottom, auto, 100%, 50%);
+                }
+            }
+        }
+
+        @include laptop {
+            --paddingX: #{rem(50)};
+        }
+
+        @include tablet {
+            --columns: 1;
+
+            .bordered-grid__item:not(:last-child) {
+                border-bottom: var(--border);
+            }
+        }
+    }
+
+    &--3-cols {
+        --columns: #{3};
+        --paddingX: #{rem(50)};
+
+        column-gap: calc(var(--paddingX) * 2);
+
+        @include tablet-above {
+            .bordered-grid__item {
+                &:nth-child(3n - 2),
+                &:nth-child(3n - 1) {
+                    position: relative;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: calc(100% + var(--paddingX));
+                        width: rem(1);
+                        height: 100%;
+                        background-color: var(--color-dark-15);
+                    }
+                }
+    
+                &:nth-child(3n - 1) {
+                    @include full-vw-centered-line(bottom);
+                }
+            }
+        }
+
+        @include laptop {
+            --paddingX: #{rem(40)};
+        }
+
+        @include tablet {
+            --columns: 2;
+
+            .bordered-grid__item {
+                &:nth-child(odd) {
+                    position: relative;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: calc(100% + var(--paddingX));
+                        width: rem(1);
+                        height: 100%;
+                        background-color: var(--color-dark-15);
+                    }
+                }
+    
+                &:nth-child(even) {
+                    @include full-vw-centered-line(bottom, auto, 100%, calc(50% - var(--paddingX)));
+                }
+            }
+        }
+
+        @include mobile {
+            --columns: 1;
+
+            .bordered-grid__item:not(:last-child) {
+                border-bottom: var(--border);
+            }
+        }
+
+        
+    }
+
+    &--4-cols {
+        --columns: 4;
+        --paddingX: #{rem(50)};
+
+        column-gap: calc(var(--paddingX) * 2);
+
+        @include tablet-above {
+            .bordered-grid__item {
+                &:nth-child(4n - 3),
+                &:nth-child(4n - 2),
+                &:nth-child(4n - 1) {
+                    position: relative;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: calc(100% + var(--paddingX));
+                        width: rem(1);
+                        height: 100%;
+                        background-color: var(--color-dark-15);
+                    }
+                }
+            }
+        }
+
+        @include laptop {
+            --paddingX: #{rem(30)};
+        }
+
+        @include tablet {
+            --columns: 2;
+
+            .bordered-grid__item {
+                &:nth-child(odd) {
+                    position: relative;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: calc(100% + var(--paddingX));
+                        width: rem(1);
+                        height: 100%;
+                        background-color: var(--color-dark-15);
+                    }
+                }
+            }
+        }
+
+        @include mobile {
+            --columns: 1;
+
+            .bordered-grid__item:not(:last-child) {
+                border-bottom: var(--border);
+            }
+        }
+    }
+
+    &__item {
+        padding-block: var(--paddingY);
+
+        @include mobile {
+            padding-block: rem(20);
+        }
+    }
+}

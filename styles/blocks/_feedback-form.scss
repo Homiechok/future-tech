@@ -1,0 +1,32 @@
+@use '../helpers' as *;
+
+.feedback-form {
+    display: grid;
+    gap: rem(50);
+    letter-spacing: 0;
+
+    @include laptop {
+        row-gap: rem(30);
+    }
+
+    @include mobile {
+        row-gap: rem(20);
+    }
+
+    @include mobile-s-above {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__cell {
+        &--wide {
+            grid-column: -1 / 1;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        column-gap: 1rem;
+    }
+}
